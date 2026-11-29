@@ -35,8 +35,8 @@ grep -q '"found anchtoen" << endl;dummy.OType = 2;' $MOORDYN_V1/MoorDyn.cpp && \
     sed -i 's|"found anchtoen" << endl;dummy.OType = 2;|"found anchtoen" << endl;\n\t\t\t\t\tdummy.OType = 2;|' \
         $MOORDYN_V1/MoorDyn.cpp
 
-# MoorDyn.cpp: include <cstdint> for intptr_t.  GCC 12 and older pulled it in
-# through other headers; GCC 13+ (Ubuntu 24.04 and later) does not, and the
+# MoorDyn.cpp: include <cstdint> for intptr_t.  GCC 14 and older pulled it in
+# through other headers; GCC 15 (Ubuntu 25.10 and later) does not, and the
 # build stops with "'intptr_t' does not name a type".
 grep -q "<cstdint>" $MOORDYN_V1/MoorDyn.cpp || \
     sed -i '/^#include "Connection.h"/a #include <cstdint>' \
