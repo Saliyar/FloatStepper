@@ -72,22 +72,6 @@ echo "    COMPILE MoorDyn-FloatStepper extension     "
 echo "==============================================="
 (cd src && wmake libso )
 
-# ---------------------------------------------------------------------------
-# Fix RPATH of libmoorDynForFloatStepper.so so it finds libmoordyn_v1.so
-# from the user lib directory at runtime.  Without this, the wrapper library
-# only searches the system ThirdParty paths (which don't contain our build)
-# and the output files are never written.
-# patchelf --add-rpath converts RPATH to RUNPATH and appends our path.
-# Idempotent: the grep check skips it if the path is already present.
-# ---------------------------------------------------------------------------
-WRAPPER="$LIBDEST/libmoorDynForFloatStepper.so"
-if [ -f "$WRAPPER" ]; then
-    objdump -p "$WRAPPER" | grep -q "$LIBDEST" || \
-        patchelf --add-rpath "$LIBDEST" "$WRAPPER"
-    echo "RUNPATH of $WRAPPER updated to include $LIBDEST"
-fi
-# ---------------------------------------------------------------------------
-
 echo "================="
 echo "Compilation done!"
 echo "================="
