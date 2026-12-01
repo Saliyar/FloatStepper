@@ -136,7 +136,11 @@ mesh.setFluxRequired(alpha1.name());
 #include "createMRF.H"
 #include "createFvOptions.H"
 
+#ifdef FLUXINATOR_GRAVITY
+    #include "fsCreateGravityModel.H"
+#else
 isoAdvection advector(alpha1, phi, U);
+#endif
 
 #ifdef FLOATSTEPPER_WAVES2FOAM
 relaxationZone relaxing(mesh, U, alpha1);

@@ -66,6 +66,11 @@ Description
 #include "floaterMeshMotionSolver.H"
 #include "myAdjustPhi.H"
 #include "myCorrectPhi.H"
+
+#ifdef FLUXINATOR_GRAVITY
+    #include "waveIsoAdvector.H"
+    #include "gravityModel.H"
+#endif
 // New headers for waves2Foam
 #include "relaxationZone.H"
 #include "externalWaveForcing.H"

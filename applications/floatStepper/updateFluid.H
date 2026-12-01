@@ -13,6 +13,9 @@ while (pimple.loop())
 
     mixture.correct();
 
+#ifdef FLUXINATOR_GRAVITY
+    #include "fsGravityForce.H"
+#endif
     #include "UEqn.H"
 
     // --- Pressure corrector loop

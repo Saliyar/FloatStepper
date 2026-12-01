@@ -32,7 +32,11 @@
             (
                 (
                     mixture.surfaceTensionForce() //NOTE: Uses alpha1, not alpha10 as it should. So term is lagged in time!!!
+#ifdef FLUXINATOR_GRAVITY
+                  + gravityF0
+#else
                   - ghf*fvc::snGrad(rho0)
+#endif
                   - fvc::snGrad(p_rgh0)
                 ) * mesh.magSf()
             )

@@ -42,3 +42,24 @@ EXE_LIBS = \
     -L$(FOAM_USER_LIBBIN) \
     -lfloaterMotion \
     -laddedMass
+
+/* Gravity models of fluxinator, optional, as in floatStepperWaveIsoFoam
+   (../floatStepper/Make/options): only with FLUXINATOR_DIR set and with the
+   advector wrapper of waveIsoFoam of FoamWaveTank present (FloatStepper as
+   the submodule applications/solvers/floatStepperWaveIsoFoam). Otherwise
+   floatStepper is built as before. */
+ifneq ($(FLUXINATOR_DIR),)
+ifneq ($(wildcard ../../../waveIsoFoam/waveIsoAdvector.H),)
+FLUXINATOR_LIBBIN ?= $(FLUXINATOR_DIR)/platforms/$(WM_OPTIONS)/lib
+EXE_INC += \
+    -DFLUXINATOR_GRAVITY \
+    -I$(FLUXINATOR_DIR)/src/fluxinatorVoF/lnInclude \
+    -I$(FLUXINATOR_DIR)/src/gravityModels/lnInclude \
+    -I../../../waveIsoFoam
+EXE_LIBS += \
+    -L$(FLUXINATOR_LIBBIN) \
+    -lfluxinatorVoF \
+    -lgravityModels \
+    -Wl,-rpath,$(FLUXINATOR_LIBBIN)
+endif
+endif

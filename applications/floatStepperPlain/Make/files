@@ -1,3 +1,4 @@
 ../floatStepper/floatStepper.C
+../floatStepper/floatStepperFluxinatorVoF.C
 
 EXE = $(FOAM_USER_APPBIN)/floatStepper

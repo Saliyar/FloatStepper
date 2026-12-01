@@ -58,3 +58,23 @@ EXE_LIBS = \
     -lgsl \
     -lgslcblas
 
+/* Gravity models of fluxinator (github.com/isoAdvector/fluxinator), optional,
+   as in waveIsoFoam of FoamWaveTank: with FLUXINATOR_DIR set to a built
+   fluxinator, floatStepperWaveIsoFoam selects a gravity model in
+   system/fvSchemes (interfaceForces.gravity, fsCreateGravityModel.H) and
+   advects the interface with the isoAdvector of fluxinatorVoF. The advector
+   wrapper is that of waveIsoFoam (../../../waveIsoFoam). Without
+   FLUXINATOR_DIR the solver is built as before. */
+ifneq ($(FLUXINATOR_DIR),)
+FLUXINATOR_LIBBIN ?= $(FLUXINATOR_DIR)/platforms/$(WM_OPTIONS)/lib
+EXE_INC += \
+    -DFLUXINATOR_GRAVITY \
+    -I$(FLUXINATOR_DIR)/src/fluxinatorVoF/lnInclude \
+    -I$(FLUXINATOR_DIR)/src/gravityModels/lnInclude \
+    -I../../../waveIsoFoam
+EXE_LIBS += \
+    -L$(FLUXINATOR_LIBBIN) \
+    -lfluxinatorVoF \
+    -lgravityModels \
+    -Wl,-rpath,$(FLUXINATOR_LIBBIN)
+endif

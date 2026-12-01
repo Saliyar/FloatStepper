@@ -67,6 +67,11 @@ Description
 #include "myAdjustPhi.H"
 #include "myCorrectPhi.H"
 
+#ifdef FLUXINATOR_GRAVITY
+    #include "waveIsoAdvector.H"
+    #include "gravityModel.H"
+#endif
+
 // * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
 
 int main(int argc, char *argv[])

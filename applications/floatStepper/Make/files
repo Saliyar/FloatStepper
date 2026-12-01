@@ -1,3 +1,4 @@
 floatStepperWaveIsoFoam.C
+floatStepperFluxinatorVoF.C
 
 EXE = $(FOAM_USER_APPBIN)/floatStepperWaveIsoFoam

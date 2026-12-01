@@ -6,7 +6,18 @@ volScalarField alpha20 = alpha2;
 // All other fields can be used for the 0-acceleration time step and then reset.
 volVectorField& U0 = U;
 surfaceScalarField& phi0 = phi;
+#ifdef FLUXINATOR_GRAVITY
+// With a gravity model: the isoAdvector of fluxinatorVoF, which advects from
+// its own reconstruction; a new advector has only the first estimate of its
+// constructor, so the full reconstruction of alpha10 is made here
+waveIsoAdvector advector0(alpha10, phi0, U0, useGravityModel);
+if (useGravityModel)
+{
+    advector0.reconstruct(true);
+}
+#else
 isoAdvection advector0(alpha10, phi0, U0);
+#endif
 surfaceScalarField& rhoPhi0 = rhoPhi;
 volScalarField& rho0 = rho;
 volScalarField& p_rgh0 = p_rgh;
